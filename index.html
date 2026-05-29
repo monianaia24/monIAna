@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>MonIAna | Guías sencillas de herramientas IA</title>
+  <meta name="description" content="MonIAna reúne herramientas de inteligencia artificial generativa con guías en vídeo para aprender a crear textos, imágenes, voz, música, vídeos y presentaciones." />
+  <meta name="author" content="MonIAna" />
+
+  <meta property="og:title" content="MonIAna | Herramientas IA fáciles de usar" />
+  <meta property="og:description" content="Descubre herramientas de IA con guías sencillas, visuales y prácticas." />
+  <meta property="og:image" content="hero-moniana.png" />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" type="image/png" href="logo-moniana.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="page-glow page-glow-one"></div>
+  <div class="page-glow page-glow-two"></div>
+
+  <header class="site-header">
+    <nav class="navbar" aria-label="Menú principal">
+      <a class="brand" href="#inicio" aria-label="Inicio MonIAna">
+        <img src="logo-moniana.png" alt="Logo MonIAna">
+      </a>
+
+      <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#herramientas">Herramientas</a></li>
+        <li><a href="#videos">Vídeos</a></li>
+        <li><a href="#acerca">Acerca de</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="hero-panel">
+        <p class="eyebrow">Tus primeros pasos en IA</p>
+        <h1>Aprende Inteligencia Artificial de forma fácil</h1>
+        <p class="hero-text">
+         		  MonIAna es una guía para descubrir herramientas de IA, ver tutoriales sencillos y empezar a crear textos, imágenes, música, voz, vídeos y presentaciones.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#herramientas">Explorar herramientas</a>
+          <a class="btn btn-secondary" href="prompts.html"> Explorar ideas IA</a>
+
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img src="hero-moniana.png" alt="Imagen futurista de inteligencia artificial">
+      </div>
+    </section>
+
+    <section class="section intro-categories">
+      <div class="section-heading">
+        <p class="eyebrow">Elige tu punto de partida</p>
+        <h2>¿Qué quieres crear hoy?</h2>
+      </div>
+
+      <div class="category-summary-grid">
+        
+      <a class="category-summary-card" href="#herramientas" data-jump-category="texto">
+        <div class="summary-icon">✍️</div>
+        <div>
+          <h3>Texto a Texto</h3>
+          <p>4 herramientas recomendadas</p>
+        </div>
+      </a>
+    
+
+      <a class="category-summary-card" href="#herramientas" data-jump-category="imagen">
+        <div class="summary-icon">🎨</div>
+        <div>
+          <h3>Texto a Imagen</h3>
+          <p>4 herramientas recomendadas</p>
+        </div>
+      </a>
+    
+
+      <a class="category-summary-card" href="#herramientas" data-jump-category="voz">
+        <div class="summary-icon">🎙️</div>
+        <div>
+          <h3>Texto a Voz</h3>
+          <p>1 herramienta recomendada</p>
+        </div>
+      </a>
+    
+
+      <a class="category-summary-card" href="#herramientas" data-jump-category="musica">
+        <div class="summary-icon">🎵</div>
+        <div>
+          <h3>Texto a Música</h3>
+          <p>2 herramientas recomendadas</p>
+        </div>
+      </a>
+    
+
+      <a class="category-summary-card" href="#herramientas" data-jump-category="video">
+        <div class="summary-icon">🎬</div>
+        <div>
+          <h3>Texto a Vídeo</h3>
+          <p>1 herramienta recomendada</p>
+        </div>
+      </a>
+    
+
+      <a class="category-summary-card" href="#herramientas" data-jump-category="presentacion">
+        <div class="summary-icon">📊</div>
+        <div>
+          <h3>Texto a Presentación</h3>
+          <p>1 herramienta recomendada</p>
+        </div>
+      </a>
+    
+      </div>
+    </section>
+
+    <section id="herramientas" class="section tools-section">
+      <div class="section-heading">
+        <p class="eyebrow">Directorio MonIAna</p>
+        <h2>Herramientas IA con guía paso a paso</h2>
+        <p>Pulsa el logo para abrir la herramienta oficial. Pulsa “Ver guía” para aprender a usarla.</p>
+      </div>
+
+      <div class="category-tabs" role="tablist" aria-label="Categorías de herramientas IA">
+        <button class="category-tab active" data-category="texto"><span>✍️</span>Texto a Texto</button>
+<button class="category-tab " data-category="imagen"><span>🎨</span>Texto a Imagen</button>
+<button class="category-tab " data-category="voz"><span>🎙️</span>Texto a Voz</button>
+<button class="category-tab " data-category="musica"><span>🎵</span>Texto a Música</button>
+<button class="category-tab " data-category="video"><span>🎬</span>Texto a Vídeo</button>
+<button class="category-tab " data-category="presentacion"><span>📊</span>Texto a Presentación</button>
+      </div>
+
+      <div class="tools-grid">
+        
+        <article class="tool-card" data-category="texto">
+          <div class="tool-card-top">
+            <a class="logo-orb" href="https://chatgpt.com/" target="_blank" rel="noopener" aria-label="Abrir ChatGPT">
+              <img src="logochatgpt.png" alt="Logo ChatGPT">
+            </a>
+            <span class="tag">Muy popular</span>
+          </div>
+          <h3>ChatGPT</h3>
+          <p>Asistente IA para escribir, resumir, traducir y generar ideas.</p>
+          <div class="tool-card-actions">
+            <a class="guide-button" href="https://youtu.be/Wpk5i6P-Th0" target="_blank" rel="noopener">Ver guía</a>
+            
+          </div>
+        </article>
+        
+
+        <article class="tool-card" data-category="texto">
+          <div class="tool-card-top">
+            <a class="logo-orb" href="https://copilot.microsoft.com/" target="_blank" rel="noopener" aria-label="Abrir Copilot">
+              <img src="logocopilot.jpg" alt="Logo Copilot">
+            </a>
+            <span class="tag">Microsoft</span>
+          </div>
+          <h3>Copilot</h3>
+          <p>IA de Microsoft para productividad, búsqueda y escritura.</p>
+          <div class="tool-card-actions">
+            <a class="guide-button" href="https://youtu.be/u1yTykwx4Ik" target="_blank" rel="noopener">Ver guía</a>
+            
+          </div>
+        </article>
+        
+
+        <article class="tool-card" data-category="texto">
+          <div class="tool-card-top">
+            <a class="logo-orb" href="https://gemini.google.com/" target="_blank" rel="noopener" aria-label="Abrir Gemini">
+              <img src="logogemini.jpg" alt="Logo Gemini">
+            </a>
+            <span class="tag">Google</span>
+          </div>
+          <h3>Gemini</h3>
+          <p>IA de Google para conversar, crear y resolver tareas.</p>
+          <div class="tool-card-actions">
+            <a class="guide-button" href="https://youtu.be/wOAQdomiw0Q" target="_blank" rel="noopener">Ver guía</a>
+           
+		   
+          </div>
+        </article>
+        
+
+        <article class="tool-card" data-category="texto">
+          <div class="tool-card-top">
+            <a class="logo-orb" href="https://www.chatpdf.com/" target="_blank" rel="noopener" aria-label="Abrir ChatPDF">
+              <img src="logochatpdf.jpg" alt="Logo ChatPDF">
+            </a>
+            <span class="tag">PDFs</span>
+          </div>
+          <h3>ChatPDF</h3>
+          <p>Haz preguntas a tus PDFs y resume documentos fácilmente.</p>
+          <div class="tool-card-actions">
+            <a class="guide-button" href="https://youtu.be/WV64DSDkVQs" target="_blank" rel="noopener">Ver guía</a>
+            
+          </div>
+        </article>
+        
+
+        <article class="tool-card" data-category="imagen">
+          <div class="tool-card-top">
+            <a class="logo-orb" href="https://ideogram.ai/" target="_blank" rel="noopener" aria-label="Abrir Ideogram">
+              <img src="logoideogram.png" alt="Logo Ideogram">
+            </a>
+            <span class="tag">Diseño</span>
+          </div>
+          <h3>Ideogram</h3>
+          <p>Crea imágenes, carteles y diseños con texto integrado.</p>
+          <div class="tool-card-actions">
+            <a class="guide-button" href="https://youtu.be/MLAKANi8is4" target="_blank" rel="noopener">Ver guía</a>
+            
+          </div>
+        </article>
+        
+
+        <article class="tool-card" data-category="imagen">
+          <div class="tool-card-top">
+            <a class="logo-orb" href="https://leonardo.ai/" target="_blank" rel="noopener" aria-label="Abrir Leonardo AI">
+              <img src="logoleonardo.jpg" alt="Logo Leonardo AI">
+            </a>
+            <span class="tag">Creatividad</span>
+          </div>
+          <h3>Leonardo AI</h3>
+          <p>Genera arte, personajes y recursos visuales profesionales.</p>
+          <div class="tool-card-actions">
+            <a class="guide-button" href="https://youtu.be/KlK8sTIVHYw" target="_blank" rel="noopener">Ver guía</a>
+            
+          </div>
+        </article>
+        
+
+        <article class="tool-card" data-category="imagen">
+          <div class="tool-card-top">
+            <a class="logo-orb" href="https://openai.com/dall-e" target="_blank" rel="noopener" aria-label="Abrir DALL·E">
+              <img src="logodalle.png" alt="Logo DALL·E">
+            </a>
+            <span class="tag">OpenAI</span>
+          </div>
+          <h3>DALL·E</h3>
+          <p>Crea imágenes sorprendentes a partir de descripciones.</p>
+          <div class="tool-card-actions">
+            <a class="guide-button" href="https://youtu.be/QvfrzBPIRvQ" target="_blank" rel="noopener">Ver guía</a>
+            
+          </div>
+        </article>
+        
+
+        <article class="tool-card" data-category="imagen">
+          <div class="tool-card-top">
+            <a class="logo-orb" href="https://designer.microsoft.com/" target="_blank" rel="noopener" aria-label="Abrir Microsoft Designer">
+              <img src="logomicrosoft.png" alt="Logo Microsoft Designer">
+            </a>
+            <span class="tag">Redes</span>
+          </div>
+          <h3>Microsoft Designer</h3>
+          <p>Diseños rápidos para redes sociales y contenido visual.</p>
+          <div class="tool-card-actions">
+            <a class="guide-button" href="https://youtu.be/udOrueQxIWA" target="_blank" rel="noopener">Ver guía</a>
+            
+          </div>
+        </article>
+        
+
+        <article class="tool-card" data-category="voz">
+          <div class="tool-card-top">
+            <a class="logo-orb" href="https://elevenlabs.io/" target="_blank" rel="noopener" aria-label="Abrir ElevenLabs">
+              <img src="logoelevenlabs.png" alt="Logo ElevenLabs">
+            </a>
+            <span class="tag">Voz IA</span>
+          </div>
+          <h3>ElevenLabs</h3>
+          <p>Convierte texto en voces realistas, narraciones y locuciones.</p>
+          <div class="tool-card-actions">
+            <a class="guide-button" href="https://youtu.be/IerMsfui788" target="_blank" rel="noopener">Ver guía</a>
+            
+          </div>
+        </article>
+        
+
+        <article class="tool-card" data-category="musica">
+          <div class="tool-card-top">
+            <a class="logo-orb" href="https://suno.com/" target="_blank" rel="noopener" aria-label="Abrir Suno">
+              <img src="logosuno.png" alt="Logo Suno">
+            </a>
+            <span class="tag">Canciones</span>
+          </div>
+          <h3>Suno</h3>
+          <p>Crea canciones completas con IA a partir de una idea.</p>
+          <div class="tool-card-actions">
+            <a class="guide-button" href="https://youtu.be/38VPPZQebD4" target="_blank" rel="noopener">Ver guía</a>
+            
+          </div>
+        </article>
+        
+
+        <article class="tool-card" data-category="musica">
+          <div class="tool-card-top">
+            <a class="logo-orb" href="https://stablediffusionweb.com/" target="_blank" rel="noopener" aria-label="Abrir Stable Diffusion">
+              <img src="logostablestudio.png" alt="Logo Stable Diffusion">
+            </a>
+            <span class="tag">Arte IA</span>
+          </div>
+          <h3>Stable Diffusion</h3>
+          <p>Generación creativa de imágenes y arte IA.</p>
+          <div class="tool-card-actions">
+            <a class="guide-button" href="https://youtu.be/8lGbadp-vH8" target="_blank" rel="noopener">Ver guía</a>
+            
+          </div>
+        </article>
+        
+
+        <article class="tool-card" data-category="video">
+          <div class="tool-card-top">
+            <a class="logo-orb" href="https://pika.art/" target="_blank" rel="noopener" aria-label="Abrir Pika Labs">
+              <img src="logopika.png" alt="Logo Pika Labs">
+            </a>
+            <span class="tag">Vídeo IA</span>
+          </div>
+          <h3>Pika Labs</h3>
+          <p>Transforma ideas e imágenes en vídeos creativos con IA.</p>
+          <div class="tool-card-actions">
+            <a class="guide-button" href="https://youtu.be/jmULy0xZgOk" target="_blank" rel="noopener">Ver guía</a>
+            
+          </div>
+        </article>
+        
+
+        <article class="tool-card" data-category="presentacion">
+          <div class="tool-card-top">
+            <a class="logo-orb" href="https://gamma.app/" target="_blank" rel="noopener" aria-label="Abrir Gamma">
+              <img src="logogamma.png" alt="Logo Gamma">
+            </a>
+            <span class="tag">Presentaciones</span>
+          </div>
+          <h3>Gamma</h3>
+          <p>Crea presentaciones, documentos y páginas visuales en minutos.</p>
+          <div class="tool-card-actions">
+            <a class="guide-button" href="https://youtu.be/3v9ScP256V4" target="_blank" rel="noopener">Ver guía</a>
+            
+          </div>
+        </article>
+        
+      </div>
+    </section>
+
+    <section id="videos" class="section feature-section">
+      <div class="feature-card">
+        <div>
+          <p class="eyebrow">Vídeos MonIAna</p>
+          <h2>Aprende viendo ejemplos reales</h2>
+          <p>
+            En nuestro canal encontrarás guías visuales para empezar con las principales herramientas de IA sin tecnicismos.
+          </p>
+        </div>
+        <a class="btn btn-primary" href="https://www.youtube.com/@monIAna-im8tz" target="_blank" rel="noopener">Ir al canal</a>
+      </div>
+    </section>
+
+   
+
+   <section id="acerca" class="section about-section">
+
+  <div class="section-heading">
+    <p class="eyebrow">Cómo nació MonIAna</p>
+
+    <h2>La historia detrás del proyecto</h2>
+
+    <p>
+      El comienzo de un proyecto pensado para inspirar,
+      aprender y crear con IA.
+    </p>
+  </div>
+
+  <div class="about-center">
+
+    <div class="about-text-card">
+      <img src="logo-moniana.png" alt="Logo MonIAna">
+
+      <h3>Una web para aprender IA</h3>
+
+      <p>
+        MonIAna: un espacio sencillo, visual y práctico
+        para descubrir herramientas útiles de Inteligencia
+        Artificial y aprender a crear con ellas.
+      </p>
+    </div>
+
+    <div class="about-video-button">
+      <a class="btn btn-primary"
+         href="https://youtu.be/OCdjBFyFU4Y"
+         target="_blank"
+         rel="noopener">
+         Ver vídeo presentación
+      </a>
+    </div>
+
+  </div>
+
+</section>
+
+    <section id="contacto" class="section contact-section">
+      <div class="contact-card">
+        <p class="eyebrow">Contacto</p>
+        <h2> ¡Déjanos tu mensaje y te responderemos pronto!</h2>
+        <p>Escríbenos para sugerir aplicaciones, ideas, recursos o colaboraciones.</p>
+        <a class="btn btn-primary" href="mailto:moniana.ia24@gmail.com">Enviar email</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 MonIAna. Inteligencia Artificial.</p>
+    <a href="#inicio">Volver arriba ↑</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

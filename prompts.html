@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Prompts mágicos | MonIAna</title>
+  <meta name="description" content="Prompts listos para copiar y usar con inteligencia artificial." />
+
+  <link rel="icon" type="image/png" href="logo-moniana.png" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --ink: #25113c;
+      --muted: #6d5a84;
+      --purple: #5b2ba1;
+      --violet: #8d4dff;
+      --pink: #ff4fd8;
+      --glass: rgba(255,255,255,0.72);
+      --border: rgba(255,255,255,0.55);
+      --shadow: 0 28px 80px rgba(91,43,161,0.22);
+      --shadow-strong: 0 32px 100px rgba(72,24,120,0.32);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Inter", "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255,79,216,0.20), transparent 25%),
+        radial-gradient(circle at 85% 16%, rgba(141,77,255,0.20), transparent 30%),
+        linear-gradient(135deg, #f6efff 0%, #dfccff 35%, #c2a8f2 68%, #8b63c9 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(91,43,161,0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(91,43,161,0.08) 1px, transparent 1px);
+      background-size: 52px 52px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 0.7rem 0;
+    }
+
+    .navbar {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+      min-height: 74px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(76,31,128,0.88);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 26px;
+      padding: 0.5rem 1rem;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 20px 55px rgba(76,31,128,0.20);
+    }
+
+    .brand img {
+      width: 58px;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 18px;
+      box-shadow: 0 0 28px rgba(255,79,216,0.48);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.35rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      padding: 0.75rem 0.9rem;
+      color: white;
+      font-weight: 800;
+      border-radius: 999px;
+      transition: 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255,255,255,0.12);
+    }
+
+    .prompts-hero {
+      width: min(1180px, 92%);
+      margin: 2rem auto 0;
+      min-height: 430px;
+      display: grid;
+      place-items: center;
+    }
+
+    .prompts-hero-card,
+    .prompt-card,
+    .prompt-tip-card {
+      background: linear-gradient(145deg, rgba(255,255,255,0.78), rgba(232,218,255,0.48));
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      border-radius: 34px;
+    }
+
+    .prompts-hero-card {
+      width: min(920px, 100%);
+      text-align: center;
+      padding: clamp(2rem, 5vw, 4rem);
+    }
+
+    .eyebrow {
+      color: #7f28ba;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.82rem;
+      font-weight: 900;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 7vw, 6rem);
+      line-height: 0.92;
+      letter-spacing: -0.06em;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+    }
+
+    h3 {
+      font-size: 1.35rem;
+      line-height: 1.2;
+    }
+
+    .prompts-hero-card p,
+    .section-heading p,
+    .prompt-text,
+    .prompt-tip-card p {
+      color: var(--muted);
+    }
+
+    .prompts-hero-card p {
+      max-width: 760px;
+      margin: 1rem auto 0;
+      font-size: 1.08rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .btn,
+    .prompt-actions button,
+    .prompt-actions a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      font-weight: 900;
+      transition: 0.25s ease;
+    }
+
+    .btn {
+      min-height: 46px;
+      padding: 0.82rem 1.25rem;
+      border: 1px solid rgba(255,255,255,0.36);
+    }
+
+    .btn-primary,
+    .prompt-actions button {
+      background: linear-gradient(135deg, var(--pink), var(--violet));
+      color: white;
+      box-shadow: 0 16px 42px rgba(255,79,216,0.24);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.65);
+      color: var(--ink);
+    }
+
+    .btn:hover,
+    .prompt-actions button:hover,
+    .prompt-actions a:hover {
+      transform: translateY(-3px);
+    }
+
+    .section {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+      padding: 5.5rem 0;
+    }
+
+    .section-heading {
+      max-width: 780px;
+      margin: 0 auto 2.8rem;
+      text-align: center;
+    }
+
+    .section-heading p {
+      margin-top: 0.65rem;
+    }
+
+    .prompt-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .prompt-card {
+      padding: 1.5rem;
+      transition: 0.25s ease;
+    }
+
+    .prompt-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-strong);
+    }
+
+    .prompt-icon {
+      width: 62px;
+      height: 62px;
+      display: grid;
+      place-items: center;
+      border-radius: 22px;
+      font-size: 1.7rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, rgba(255,79,216,0.25), rgba(141,77,255,0.25));
+    }
+
+    .prompt-tag {
+      display: inline-flex;
+      margin-bottom: 0.75rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(255,79,216,0.12);
+      border: 1px solid rgba(255,79,216,0.22);
+      color: #7f28ba;
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    .prompt-text {
+      margin: 0.8rem 0 1.2rem;
+    }
+
+    .prompt-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .prompt-actions button,
+    .prompt-actions a {
+      min-height: 40px;
+      padding: 0.68rem 1rem;
+      cursor: pointer;
+    }
+
+    .prompt-actions button {
+      border: 0;
+    }
+
+    .prompt-actions a {
+      color: var(--purple);
+    }
+
+    .prompt-tip-card {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+      padding: clamp(2rem, 5vw, 3rem);
+    }
+
+    .prompt-tip-card p {
+      max-width: 760px;
+      margin: 1rem auto;
+    }
+
+    .footer {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+      padding: 2rem 0 3rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      color: var(--muted);
+      border-top: 1px solid rgba(91,43,161,0.18);
+    }
+
+    .footer a {
+      color: var(--purple);
+      font-weight: 900;
+    }
+
+    @media (max-width: 1020px) {
+      .prompt-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .navbar {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .prompt-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: clamp(2.7rem, 14vw, 4rem);
+      }
+
+      .footer {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <nav class="navbar" aria-label="Menú principal">
+      <a class="brand" href="index.html#inicio" aria-label="Inicio MonIAna">
+        <img src="logo-moniana.png" alt="Logo MonIAna">
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html#inicio">Inicio</a></li>
+        <li><a href="index.html#herramientas">Herramientas</a></li>
+        <li><a href="index.html#videos">Vídeos</a></li>
+        <li><a href="index.html#recursos">Recursos</a></li>
+        <li><a href="index.html#acerca">Acerca de</a></li>
+        <li><a href="index.html#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="prompts-hero">
+      <div class="prompts-hero-card">
+        <p class="eyebrow">Recursos MonIAna</p>
+        <h1>Prompts mágicos</h1>
+        <p>
+          Ideas listas para copiar y usar con inteligencia artificial.
+          Elige un prompt, cópialo y pruébalo en la herramienta adecuada.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#prompts">Ver prompts</a>
+          <a class="btn btn-secondary" href="index.html#recursos">Volver a recursos</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="prompts" class="section">
+      <div class="section-heading">
+        <p class="eyebrow">Listos para usar</p>
+        <h2>Prompts para empezar a crear</h2>
+        <p>Copia el texto, pégalo en la herramienta y personalízalo con tu idea.</p>
+      </div>
+
+      <div class="prompt-grid">
+
+        <article class="prompt-card">
+          <div class="prompt-icon">📚</div>
+          <span class="prompt-tag">Estudio</span>
+          <h3>Explicar un tema fácil</h3>
+          <p class="prompt-text">Explícame [TEMA] como si tuviera 10 años. Usa ejemplos sencillos, una comparación divertida y termina con 3 preguntas para comprobar si lo he entendido.</p>
+          <div class="prompt-actions">
+            <button class="copy-prompt">Copiar prompt</button>
+            <a href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir ChatGPT</a>
+          </div>
+        </article>
+
+        <article class="prompt-card">
+          <div class="prompt-icon">🎨</div>
+          <span class="prompt-tag">Imagen</span>
+          <h3>Crear imagen mágica</h3>
+          <p class="prompt-text">Crea una ilustración estilo cuento mágico de [PERSONAJE/ESCENA], con colores pastel, luces brillantes, ambiente tierno, detalles delicados y composición cinematográfica.</p>
+          <div class="prompt-actions">
+            <button class="copy-prompt">Copiar prompt</button>
+            <a href="https://ideogram.ai/" target="_blank" rel="noopener">Abrir Ideogram</a>
+          </div>
+        </article>
+
+        <article class="prompt-card">
+          <div class="prompt-icon">🎵</div>
+          <span class="prompt-tag">Música</span>
+          <h3>Crear canción emocional</h3>
+          <p class="prompt-text">Escribe una canción [ESTILO] sobre [TEMA]. Debe ser emotiva, pegadiza, dulce y tener una estructura con verso, pre-coro, estribillo y cierre final.</p>
+          <div class="prompt-actions">
+            <button class="copy-prompt">Copiar prompt</button>
+            <a href="https://suno.com/" target="_blank" rel="noopener">Abrir Suno</a>
+          </div>
+        </article>
+
+        <article class="prompt-card">
+          <div class="prompt-icon">📱</div>
+          <span class="prompt-tag">TikTok</span>
+          <h3>Ideas virales</h3>
+          <p class="prompt-text">Dame 10 ideas virales para TikTok sobre [TEMA]. Incluye título, gancho inicial de 3 segundos, descripción breve, música sugerida y hashtags.</p>
+          <div class="prompt-actions">
+            <button class="copy-prompt">Copiar prompt</button>
+            <a href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir ChatGPT</a>
+          </div>
+        </article>
+
+        <article class="prompt-card">
+          <div class="prompt-icon">🌙</div>
+          <span class="prompt-tag">Cuentos</span>
+          <h3>Cuento infantil</h3>
+          <p class="prompt-text">Crea un cuento infantil corto para niños de 0 a 5 años sobre [TEMA]. Usa frases dulces, lenguaje sencillo, tono mágico y separa el cuento en portada y 6 páginas.</p>
+          <div class="prompt-actions">
+            <button class="copy-prompt">Copiar prompt</button>
+            <a href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir ChatGPT</a>
+          </div>
+        </article>
+
+        <article class="prompt-card">
+          <div class="prompt-icon">👩‍🏫</div>
+          <span class="prompt-tag">Educación</span>
+          <h3>Actividad para clase</h3>
+          <p class="prompt-text">Diseña una actividad para [CURSO] sobre [TEMA]. Incluye objetivo, materiales, desarrollo paso a paso, evaluación y una versión adaptada para alumnado con dificultades.</p>
+          <div class="prompt-actions">
+            <button class="copy-prompt">Copiar prompt</button>
+            <a href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir ChatGPT</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="prompt-tip-card">
+        <p class="eyebrow">Truco MonIAna</p>
+        <h2>Personaliza siempre las palabras entre corchetes</h2>
+        <p>
+          Cambia [TEMA], [ESTILO], [CURSO] o [PERSONAJE] por tu idea concreta.
+          Cuanto más claro seas, mejor será el resultado.
+        </p>
+        <a class="btn btn-primary" href="index.html#herramientas">Ver herramientas IA</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 MonIAna. IA sencilla, visual y creativa.</p>
+    <a href="index.html#inicio">Volver al inicio ↑</a>
+  </footer>
+
+  <script>
+    document.querySelectorAll(".copy-prompt").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const card = button.closest(".prompt-card");
+        const text = card.querySelector(".prompt-text").innerText.trim();
+
+        try {
+          await navigator.clipboard.writeText(text);
+          const originalText = button.innerText;
+          button.innerText = "Copiado ✓";
+
+          setTimeout(() => {
+            button.innerText = originalText;
+          }, 1600);
+        } catch (error) {
+          button.innerText = "Copia manualmente";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
